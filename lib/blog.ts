@@ -925,6 +925,83 @@ export const posts: Post[] = [
       }
     ]
   },
+    {
+    "slug": "cuanto-cuesta-social-media-management-maracaibo",
+    "title": "¿Cuánto cuesta contratar una agencia de redes sociales en Maracaibo en 2026?",
+    "metaTitle": "Cuánto cuesta agencia de redes sociales Maracaibo 2026",
+    "description": "Precios reales de manejo de redes sociales en Maracaibo: qué incluye cada rango, qué factores suben el costo y errores al contratar un freelance o agencia.",
+    "date": "2026-11-30",
+    "dateLabel": "30 de noviembre, 2026",
+    "readingMin": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Negocio pide cotización de redes sociales, recibe números de 15 dólares mensuales hasta 800. Confusión normal: nadie explica qué compra ese rango. Aquí precios reales de mercado en Maracaibo y qué mirar antes de firmar."
+      },
+      {
+        "type": "h2",
+        "text": "Rangos de precio según nivel de servicio"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Freelance básico (1 red, 8-12 piezas/mes, sin estrategia): 40-120 USD/mes",
+          "Freelance con diseño + copy + calendario: 120-250 USD/mes",
+          "Agencia chica, 2 redes, community management + reporte: 250-500 USD/mes",
+          "Agencia con estrategia, pauta incluida, producción propia (foto/video), 2-3 redes: 500-1.200 USD/mes",
+          "Paquete premium con influencer management o campañas recurrentes: 1.200 USD/mes en adelante"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Freelance barato suena atractivo pero casi siempre no incluye estrategia: publica por publicar, sin objetivo de negocio detrás. Negocio que vende servicio o producto con ticket alto necesita contenido que convierta, no solo que se vea bonito."
+      },
+      {
+        "type": "h2",
+        "text": "Qué factores suben el precio real"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Número de redes activas: Instagram + TikTok + Facebook no es 3x el trabajo de una, pero sí sube 40-60% por formato distinto en cada plataforma",
+          "Producción propia vs. contenido genérico: fotos/video grabado en tu local cuesta más que templates de Canva, pero convierte más",
+          "Community management real (responder DMs, comentarios, atención al cliente) vs. solo publicar y desaparecer",
+          "Pauta paga gestionada: manejar presupuesto de ads es trabajo aparte, normalmente 15-20% del presupuesto de pauta como fee",
+          "Reportes con métricas de negocio (leads, ventas) vs. solo likes y alcance — esto último no sirve para decidir nada"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Errores comunes al contratar en Maracaibo"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contratar por precio sin ver portafolio real de resultados (no solo piezas bonitas, sino crecimiento o ventas)",
+          "No pedir contrato con entregables claros: cuántas piezas, qué redes, qué incluye y qué no",
+          "Pagar por 'viralidad' garantizada — nadie puede prometer eso de forma honesta",
+          "Dejar pauta paga en manos de alguien sin experiencia comprobada en Meta/TikTok Ads — plata quemada sin retorno",
+          "Cambiar de proveedor cada 2 meses: redes sociales necesitan consistencia mínima de 3-4 meses para mostrar resultado"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Cómo elegir según tamaño de tu negocio"
+      },
+      {
+        "type": "p",
+        "text": "Negocio chico o que recién arranca: freelance con diseño y copy decente alcanza, mientras exista calendario de contenido y no solo publicaciones sueltas. Negocio con ticket alto, varias sucursales o que depende de redes para generar leads (clínicas, inmobiliarias, restaurantes con delivery): agencia con estrategia y producción propia justifica el costo porque cada publicación trabaja para vender, no solo para existir."
+      },
+      {
+        "type": "p",
+        "text": "Pregunta clave antes de firmar cualquier contrato: ¿qué métrica de negocio van a reportar, además de likes? Si la respuesta es solo 'alcance e interacciones', falta la mitad del trabajo."
+      },
+      {
+        "type": "p",
+        "text": "Si quieres una cotización real para tu negocio en Maracaibo, con estrategia y producción propia incluida, escríbele a 1bite Studio y te armamos un plan a la medida."
+      }
+    ]
+  },
   // __CRON_BLOG_INSERT__ — el cron de macgia (~/blog-1bite) inserta posts nuevos
   // encima de esta línea. No borrar ni mover este marcador.
 ];
