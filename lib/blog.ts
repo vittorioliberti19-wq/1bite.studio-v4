@@ -1002,6 +1002,78 @@ export const posts: Post[] = [
       }
     ]
   },
+    {
+    "slug": "cuanto-cuesta-gestion-redes-sociales-agencia-maracaibo",
+    "title": "¿Cuánto cuesta contratar una agencia de redes sociales en Maracaibo en 2026?",
+    "metaTitle": "Agencia de redes sociales en Maracaibo: precios 2026",
+    "description": "Cuánto cobra una agencia de redes sociales en Maracaibo en 2026: rangos de mercado, qué incluye cada nivel y qué negocios lo necesitan de verdad.",
+    "date": "2026-12-14",
+    "dateLabel": "14 de diciembre, 2026",
+    "readingMin": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Tienes negocio en Maracaibo, publicas de vez en cuando desde tu teléfono y los resultados no aparecen. Preguntas precio a una agencia y la respuesta te deja igual de perdido: 'depende'. Aquí van números reales del mercado venezolano y qué determina que pagues poco o bastante."
+      },
+      {
+        "type": "h2",
+        "text": "Rangos de precio en el mercado venezolano"
+      },
+      {
+        "type": "p",
+        "text": "El manejo de redes sociales en Venezuela se cobra casi siempre en dólares, mensual, por contrato mínimo de 1 a 3 meses. Para un negocio pequeño en Maracaibo (una sola marca, 1-2 plataformas, contenido básico tipo fotos + copy), el rango de mercado va de 150 a 400 USD/mes. Para un negocio mediano con producción de contenido más cuidada (reels editados, fotografía de producto, calendario estratégico, 3+ plataformas), el rango sube a 400-900 USD/mes. Agencias con servicio full (estrategia, pauta paga gestionada, community management diario, reportes de métricas) cobran de 900 a 2.000+ USD/mes. Fuera de esos rangos, sospecha: muy barato suele ser una sola persona sin estrategia, y muy caro sin resultados comprobables es sobreprecio de marca."
+      },
+      {
+        "type": "h2",
+        "text": "Qué determina el precio real"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cantidad de piezas por mes: no es lo mismo 8 publicaciones que 20 con reels incluidos.",
+          "Producción propia vs. contenido genérico: fotos y video grabados en tu negocio cuestan más que plantillas.",
+          "Número de plataformas: Instagram solo vs. Instagram + TikTok + Facebook cambia el presupuesto.",
+          "Gestión de pauta paga: administrar presupuesto de ads es un servicio aparte, no viene incluido por defecto.",
+          "Community management: responder mensajes y comentarios a diario suma horas, y horas se cobran.",
+          "Reportes y estrategia: un informe mensual con métricas reales no es lo mismo que 'subimos fotos lindas'."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Errores comunes al contratar"
+      },
+      {
+        "type": "p",
+        "text": "El más caro: contratar por precio sin pedir ver resultados de clientes anteriores del mismo rubro. Una agencia que trabajó para un restaurante no necesariamente sabe vender una clínica o una ferretería. Segundo error: firmar sin definir qué significa 'resultados' — si no acuerdas si la meta es alcance, seguidores, mensajes o ventas, en tres meses discutes sobre algo que nunca se definió. Tercer error: pagar por volumen de publicaciones en vez de calidad. Veinte posts mediocres rinden menos que ocho bien pensados. Y el error que más duele: dejar que la agencia tenga control total de contraseñas y assets sin un acuerdo claro de propiedad del contenido generado."
+      },
+      {
+        "type": "h2",
+        "text": "Qué negocios en Maracaibo lo necesitan de verdad"
+      },
+      {
+        "type": "p",
+        "text": "Si tu negocio depende de que la gente te encuentre y confíe antes de comprar — restaurantes, clínicas, ferreterías, tiendas, servicios profesionales — redes sociales mal cuidadas cuestan clientes que ni te enteras que perdiste. No lo necesitas con urgencia si vendes solo B2B con ciclo de venta largo y relación directa, ahí el presupuesto rinde más en otro canal. Para todo lo demás, en un mercado como Maracaibo donde la decisión de compra pasa por Instagram o WhatsApp antes que por buscar en Google, es inversión, no gasto."
+      },
+      {
+        "type": "h2",
+        "text": "Qué preguntar antes de firmar"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "¿Cuántas piezas exactas entregan al mes y en qué formatos?",
+          "¿Quién graba y edita el contenido: ustedes o yo debo producirlo?",
+          "¿Incluye gestión de pauta paga o es servicio aparte?",
+          "¿Qué reporte recibo y con qué frecuencia?",
+          "¿Qué pasa con el contenido y las contraseñas si termino el contrato?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Si quieres que tus redes dejen de ser un gasto de tiempo sin rumbo y pasen a traerte clientes reales, escríbele a 1bite y te armamos una propuesta clara, con precios de verdad y sin letra pequeña."
+      }
+    ]
+  },
   // __CRON_BLOG_INSERT__ — el cron de macgia (~/blog-1bite) inserta posts nuevos
   // encima de esta línea. No borrar ni mover este marcador.
 ];
