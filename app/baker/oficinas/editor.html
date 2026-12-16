@@ -1,0 +1,2069 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pasillo de oficinas · Base Maracaibo</title>
+    <style>
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      @font-face {
+        font-family: P;
+        src: url(__REG__);
+      }
+      @font-face {
+        font-family: P;
+        src: url(__BOLD__);
+        font-weight: 600 900;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f1f4f2;
+        color: #103f38;
+        font:
+          14px P,
+          Arial,
+          sans-serif;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        background: white;
+        border: 1px solid #c4d3cd;
+        border-radius: 7px;
+        padding: 9px 15px;
+        font-weight: 600;
+      }
+      button:hover {
+        background: #e4efeb;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 3px solid #00a78b;
+        outline-offset: 2px;
+      }
+      button.primary,
+      button.active {
+        background: #064137;
+        color: white;
+        border-color: #064137;
+      }
+      button.primary:hover {
+        background: #036856;
+      }
+      header,
+      .row,
+      .tabs,
+      .actions,
+      .topline,
+      .heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header {
+        background: white;
+        padding: 16px 3vw;
+        border-bottom: 1px solid #dbe4e0;
+      }
+      header img {
+        width: 151px;
+        display: block;
+      }
+      header .brand {
+        border-left: 1px solid #cbd6d2;
+        padding: 3px 0 3px 20px;
+        margin-left: 8px;
+        font-size: 14px;
+      }
+      header .actions {
+        margin-left: auto;
+        font-size: 12px;
+      }
+      main {
+        max-width: 1900px;
+        margin: auto;
+        padding: 20px 3vw;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(23px, 2.1vw, 36px);
+        letter-spacing: -1px;
+        font-weight: 600;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.5px;
+      }
+      p,
+      .dim {
+        color: #526862;
+        font-size: 13px;
+      }
+      p {
+        line-height: 1.55;
+      }
+      .heading {
+        justify-content: space-between;
+        margin: 0 0 17px;
+      }
+      .tabs {
+        gap: 2px;
+        padding: 3px;
+        background: #dfe8e4;
+        border-radius: 9px;
+      }
+      .tabs button {
+        border: 0;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .tabs button:not(.active) {
+        background: transparent;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) clamp(305px, 24vw, 395px);
+        gap: 18px;
+        align-items: start;
+      }
+      .paper,
+      aside {
+        background: white;
+        border: 1px solid #dae3df;
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      .paper {
+        padding: 15px 20px 13px;
+      }
+      aside {
+        padding: 18px;
+      }
+      .topline {
+        justify-content: space-between;
+        gap: 6px;
+      }
+      #persist {
+        font-size: 12px;
+        max-width: 295px;
+        color: #007568;
+      }
+      #persist.err {
+        color: #ab4625;
+      }
+      .eyebrow {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.3px;
+        color: #547069;
+        font-weight: 600;
+      }
+      .endpoint {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .endpoint i {
+        height: 2px;
+        display: block;
+        flex: 1;
+        background: linear-gradient(
+          90deg,
+          #008679,
+          #c6d7d0 26%,
+          #c6d7d0 74%,
+          #a9342a
+        );
+      }
+      .endpoint span:last-child {
+        color: #95392b;
+      }
+      .wall {
+        margin: 13px 0 5px;
+      }
+      .wall svg {
+        width: 100%;
+        display: block;
+      }
+      .wall h2 {
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+      .wall [data-id] {
+        cursor: pointer;
+      }
+      .wall [data-id]:hover .plate {
+        stroke: #00ab8b;
+        stroke-width: 4px;
+      }
+      .wall [data-id]:hover .label {
+        fill: #00776b;
+        font-weight: bold;
+      }
+      .wall [data-id]:focus {
+        outline: 0;
+      }
+      .wall [data-id]:focus .plate {
+        stroke: #0aa888;
+        stroke-width: 5px;
+      }
+      .info {
+        border-top: 1px solid #dae5df;
+        padding-top: 10px;
+        margin-top: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 5px;
+        font-size: 11px;
+        color: #58706a;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #00816e;
+        margin-right: 5px;
+      }
+      .dot.gray {
+        background: #92a4a3;
+        margin-left: 12px;
+      }
+      .tag {
+        font-size: 12px;
+        font-weight: 600;
+        background: #e1f3ed;
+        color: #006858;
+        padding: 4px 8px;
+        border-radius: 5px;
+      }
+      .photo {
+        padding: 0;
+        position: relative;
+        width: 100%;
+        display: block;
+        margin: 12px 0 8px;
+        background: #e5e9e8;
+        border: 0;
+        overflow: hidden;
+        height: clamp(160px, 23vh, 295px);
+      }
+      .photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo span {
+        position: absolute;
+        right: 9px;
+        bottom: 9px;
+        background: #ffffffeb;
+        border-radius: 5px;
+        padding: 4px 9px;
+        font-size: 11px;
+      }
+      .photo i {
+        position: absolute;
+        box-shadow:
+          0 0 0 2px white,
+          0 2px 8px #0005;
+        background: #006c5b;
+        color: white;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        transform: translate(-50%, -50%);
+        font: 600 13px/30px P;
+        font-style: normal;
+        text-align: center;
+      }
+      #desc {
+        min-height: 39px;
+        font-size: 12px;
+      }
+      select,
+      input {
+        width: 100%;
+        min-width: 0;
+        background: white;
+        border: 1px solid #b3c8c0;
+        border-radius: 6px;
+        padding: 9px 10px;
+        font-size: 13px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 10px 0 5px;
+      }
+      .sample {
+        margin: 12px 0 0;
+        padding: 10px 14px;
+        background: linear-gradient(107deg, #e5eae7, #f2f4f3, #d7e1df);
+        color: #083a31;
+        overflow-wrap: anywhere;
+      }
+      .sample div {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      .sample small {
+        font-size: 11px;
+        display: block;
+        border-bottom: 1px solid #217561;
+        padding: 1px 0 5px;
+      }
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .controls button {
+        font-size: 12px;
+        padding: 9px 11px;
+      }
+      .controls button.primary {
+        flex: 1;
+      }
+      .small {
+        font-size: 11px;
+        color: #526963;
+        margin-top: 9px;
+      }
+      .error {
+        color: #a34324;
+      }
+      .hide,
+      [hidden] {
+        display: none !important;
+      }
+      .walkbox {
+        position: relative;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-top: 12px;
+        background: #d3d8d5;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+      }
+      #hot button {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        padding: 4px 8px;
+        border: 1px solid white;
+        box-shadow: 0 1px 5px #0004;
+        font-size: 12px;
+      }
+      #hot button:not(.active) {
+        background: #f8fffc;
+        color: #063c31;
+      }
+      .range {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 15px 0 8px;
+      }
+      input[type="range"] {
+        accent-color: #007c6b;
+        padding: 0;
+      }
+      #strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin: 10px 0;
+      }
+      #strip button {
+        padding: 7px 4px;
+        font-size: 12px;
+      }
+      dialog {
+        border: 0;
+        border-radius: 10px;
+        max-width: 92vw;
+        padding: 15px;
+        color: #093d34;
+      }
+      dialog::backdrop {
+        background: #091c19bd;
+      }
+      dialog img {
+        max-width: 85vw;
+        max-height: 73vh;
+        display: block;
+        margin: 10px auto;
+      }
+      #bigpic {
+        margin: 0 auto;
+        position: relative;
+        width: fit-content;
+      }
+      #bigpic span {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        padding: 9px;
+        color: white;
+        background: #007160;
+        box-shadow: 0 0 0 3px white;
+        font-weight: 600;
+      }
+      #bigdesc {
+        max-width: 60ch;
+      }
+      .printonly {
+        display: none;
+      }
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-top: 12px;
+      }
+      .bottom p {
+        font-size: 12px;
+      }
+      .bottom b {
+        color: #073b31;
+      }
+      .bottom button {
+        flex-shrink: 0;
+        font-size: 12px;
+      }
+      @media (max-width: 1050px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr) 290px;
+          gap: 12px;
+        }
+        main {
+          padding: 15px;
+        }
+        header {
+          padding: 13px 16px;
+        }
+        .paper {
+          padding: 12px;
+        }
+        .wall svg {
+          min-width: 690px;
+        }
+        .scroll {
+          overflow-x: auto;
+        }
+        aside {
+          padding: 13px;
+        }
+        .heading p {
+          max-width: 60ch;
+        }
+        header .actions {
+          gap: 5px;
+        }
+        header .actions button {
+          padding: 7px 11px;
+        }
+        header .brand {
+          display: none;
+        }
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .heading,
+        header {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        header img {
+          width: 120px;
+        }
+        header .actions {
+          margin: 0;
+          flex-wrap: wrap;
+        }
+        #persist {
+          order: 3;
+        }
+        .wall svg {
+          min-width: 0;
+        }
+        .paper {
+          padding: 10px;
+        }
+        .tabs button {
+          font-size: 12px;
+        }
+        aside {
+          display: grid;
+          grid-template-columns: 38% minmax(0, 1fr);
+          gap: 6px 14px;
+        }
+        aside .topline {
+          grid-column: 1/-1;
+        }
+        .photo {
+          height: 220px;
+        }
+        .bottom {
+          flex-wrap: wrap;
+        }
+        .wall h2 {
+          font-size: 14px;
+        }
+        #desc {
+          min-height: 0;
+        }
+        #strip button {
+          font-size: 11px;
+        }
+        .heading p {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 600px) {
+        .wall svg {
+          min-width: 680px;
+        }
+        .scroll {
+          overflow-x: auto;
+        }
+        .wall {
+          width: 680px;
+        }
+        .heading {
+          margin-bottom: 10px;
+        }
+        main {
+          padding: 10px;
+        }
+        aside {
+          display: block;
+        }
+        .photo {
+          height: 165px;
+        }
+        .bottom {
+          display: block;
+        }
+        .bottom button {
+          margin-top: 8px;
+        }
+        .range button {
+          padding: 7px;
+        }
+        .info {
+          font-size: 10px;
+        }
+        header {
+          gap: 5px;
+        }
+        .controls button {
+          padding: 9px;
+        }
+        .photo img {
+          object-fit: contain;
+          background: #e8edea;
+        }
+        .photo i {
+          display: none;
+        }
+      }
+      @page {
+        size: A3 landscape;
+        margin: 12mm;
+      }
+      @media print {
+        body {
+          background: white;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+        header {
+          padding: 0 0 10px;
+        }
+        header .actions,
+        .tabs,
+        aside,
+        .bottom button,
+        #recorrido,
+        .info,
+        #help {
+          display: none !important;
+        }
+        .printonly {
+          display: block;
+        }
+        #frentes {
+          display: block !important;
+        }
+        main {
+          padding: 10px 0;
+        }
+        .layout {
+          display: block;
+        }
+        .paper {
+          padding: 6px 13px;
+          border: 0;
+        }
+        .heading {
+          margin-bottom: 0;
+        }
+        .scroll {
+          overflow: visible;
+        }
+        .wall {
+          width: auto;
+          margin: 10px 0;
+        }
+        .wall svg {
+          width: 100%;
+          min-width: 0;
+        }
+        .wall h2 {
+          font-size: 17px;
+        }
+        .wall g.focus .plate {
+          fill: white;
+        }
+        .bottom {
+          margin: 0;
+        }
+        .heading h1 {
+          font-size: 25px;
+        }
+        .endpoint {
+          font-size: 13px;
+        }
+        #printlist {
+          break-before: page;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 16px;
+        }
+        th,
+        td {
+          text-align: left;
+          padding: 13px 9px;
+          border-bottom: 1px solid #c4d3ce;
+        }
+        th {
+          background: #e7f2ed;
+        }
+        #printlist h2 {
+          font-size: 25px;
+          margin: 20px 0;
+        }
+      }
+      @media (min-width: 1060px) and (max-height: 850px) {
+        header {
+          padding: 10px 2vw;
+        }
+        main {
+          padding: 12px 2vw;
+        }
+        .heading {
+          margin-bottom: 11px;
+        }
+        aside {
+          padding: 14px;
+        }
+        .photo {
+          height: 151px;
+          margin: 8px 0 6px;
+        }
+        label {
+          margin: 6px 0 3px;
+        }
+        .sample {
+          padding: 7px 10px;
+          margin-top: 9px;
+        }
+        .controls {
+          margin-top: 8px;
+        }
+        select,
+        input {
+          padding: 7px 8px;
+        }
+        #desc {
+          min-height: 0;
+        }
+        .paper {
+          padding: 12px 16px;
+        }
+        .wall {
+          margin-top: 9px;
+        }
+        .bottom {
+          margin-top: 6px;
+        }
+      }
+      @media print {
+        #frentes .wall svg {
+          width: 100%;
+        }
+        .endpoint {
+          display: flex !important;
+        }
+        header .brand {
+          display: block !important;
+        }
+        .paper {
+          page-break-inside: avoid;
+        }
+      }
+      .mobiletext {
+        display: none;
+      }
+      @media screen and (max-width: 600px) {
+        .mobiletext {
+          display: block;
+          font-size: 11px;
+          margin: 7px 0 0;
+        }
+        .paper:has(#frentes[hidden]) .mobiletext {
+          display: none;
+        }
+      }
+      textarea {
+        font: inherit;
+        color: inherit;
+        font-size: 13px;
+        width: 100%;
+        border: 1px solid #b3c8c0;
+        border-radius: 6px;
+        resize: vertical;
+        padding: 8px;
+        display: block;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      #alert {
+        background: #fff4d7;
+        padding: 13px;
+        margin-bottom: 12px;
+        overflow-wrap: anywhere;
+      }
+      #alert p {
+        color: #754a20;
+        margin-bottom: 10px;
+      }
+      .review {
+        border-top: 1px solid #dce5e0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      .review button {
+        font-size: 13px;
+      }
+      .review p {
+        font-size: 12px;
+      }
+      .sample small[hidden] {
+        display: none;
+      }
+      .sample div {
+        padding-bottom: 4px;
+        border-bottom: 1px solid #217561;
+      }
+      .sample:has(small:not([hidden])) div {
+        border: 0;
+        padding: 0;
+      }
+      #printlist td {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #printlist table {
+        table-layout: fixed;
+      }
+      #printlist td:first-child,
+      #printlist th:first-child {
+        width: 8%;
+      }
+      #printlist th:last-child {
+        width: 32%;
+      }
+      @media (max-width: 600px) {
+        textarea,
+        select,
+        input {
+          font-size: 16px;
+        }
+        .review {
+          padding-top: 9px;
+        }
+        .review button {
+          width: 100%;
+        }
+        #persist {
+          min-width: 138px;
+        }
+        header {
+          position: static;
+        }
+        .photo {
+          height: 176px;
+        }
+        .photo img {
+          object-fit: cover;
+        }
+        .photo i {
+          display: block;
+        }
+      }
+      @media print {
+        .review,
+        #alert {
+          display: none !important;
+        }
+        tr {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="__LOGO__" alt="Baker Hughes" /><span class="brand"
+        >Base Maracaibo</span
+      >
+      <div class="actions">
+        <span id="persist" role="status"></span><button id="exit">Salir</button
+        ><button id="print" class="primary">Imprimir / PDF</button>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Pasillo de oficinas</h1>
+          <p id="help">
+            Desde recepción hacia la puerta roja. Selecciona una puerta para
+            asignarle su letrero.
+          </p>
+        </div>
+        <div class="tabs">
+          <button id="tab0" class="active">Ambos lados</button
+          ><button id="tab1">Recorrido 3D</button>
+        </div>
+      </div>
+      <div id="alert" hidden>
+        <p id="alertText"></p>
+        <button id="theirs">Usar versión en línea</button>
+        <button id="mine">Conservar mi versión</button>
+      </div>
+      <div class="layout">
+        <section class="paper">
+          <div class="endpoint">
+            <span>Recepción</span><i></i><span>Salida de emergencia</span>
+          </div>
+          <p class="mobiletext">
+            Desliza el plano hacia los lados para ver las diez puertas.
+          </p>
+          <div id="frentes" class="scroll">
+            <div class="wall">
+              <h2>Lado izquierdo</h2>
+              <div id="I"></div>
+            </div>
+            <div class="wall">
+              <h2>Lado derecho</h2>
+              <div id="D"></div>
+            </div>
+          </div>
+          <div id="recorrido" hidden>
+            <div class="walkbox">
+              <canvas width="1760" height="960" id="scene"></canvas>
+              <div id="hot"></div>
+            </div>
+            <div class="range">
+              <button id="back">Retroceder</button
+              ><input
+                aria-label="Avance desde recepción"
+                type="range"
+                min="0"
+                max="1410"
+                value="0"
+                step="5"
+                id="pos"
+              /><button id="next">Avanzar</button>
+            </div>
+            <div id="strip"></div>
+            <p class="small">
+              Mueve el control para caminar por el pasillo. Toca un código para
+              ver la oficina.
+            </p>
+          </div>
+          <div class="info">
+            <span
+              ><i class="dot"></i>Con nombre <i class="dot gray"></i>Por
+              asignar</span
+            ><span
+              >Ambos lados se leen desde recepción · Esquema sin escala</span
+            >
+          </div>
+          <div class="review">
+            <p id="summary"></p>
+            <button id="final" class="primary" disabled>
+              Confirmar las 10 oficinas
+            </button>
+          </div>
+        </section>
+        <aside id="editor">
+          <div class="topline">
+            <h2 id="where"></h2>
+            <span class="tag" id="progress"></span>
+          </div>
+          <div>
+            <button class="photo" id="enlarge">
+              <img id="pic" alt="Referencia de la oficina" /><i id="pin"></i
+              ><span>Ampliar foto</span>
+            </button>
+            <p id="desc"></p>
+          </div>
+          <div>
+            <label for="choice">Nombres de la propuesta</label
+            ><select id="choice"></select
+            ><label for="name">Nombre en inglés</label
+            ><input
+              id="name"
+              maxlength="65"
+              lang="en"
+              autocomplete="off"
+              placeholder="Escribe el nombre"
+            /><label for="sub">Segunda línea</label
+            ><input
+              id="sub"
+              maxlength="85"
+              autocomplete="off"
+              placeholder="Traducción al español"
+            /><label for="comment">Comentarios para 1bite</label
+            ><textarea
+              id="comment"
+              rows="2"
+              maxlength="600"
+              placeholder="Escribe una observación o corrección"
+            ></textarea>
+            <div class="sample">
+              <div id="first"></div>
+              <small id="second"></small>
+            </div>
+            <div id="note" class="small"></div>
+            <div class="controls">
+              <button id="undo">Deshacer</button
+              ><button class="primary" id="advance">Siguiente pendiente</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="bottom">
+        <p>
+          <b>Formato de letreros</b> · Una línea en inglés. Solo la última
+          puerta derecha lleva una segunda línea en español.
+        </p>
+        <button id="export">Descargar listado CSV</button>
+      </div>
+      <section id="printlist" class="printonly"></section>
+    </main>
+    <dialog id="zoom">
+      <div class="topline">
+        <h2 id="bigtitle"></h2>
+        <button id="close">Cerrar</button>
+      </div>
+      <div id="bigpic"><img id="full" alt="" /><span id="bigpin"></span></div>
+      <p id="bigdesc"></p>
+    </dialog>
+    <script id="data" type="application/json">
+      __STATE__
+    </script>
+    <script>
+      const $ = (x) => document.getElementById(x),
+        photos = __PHOTOS__,
+        esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          ),
+        ids = ["I1", "I2", "I3", "I4", "I5", "D1", "D2", "D3", "D4", "D5"];
+      const { office, options } = __REFS__;
+      const initial = JSON.parse($("data").textContent);
+      let state = structuredClone(initial.content.doors),
+        sel = "I1",
+        walk = false,
+        historyStack = [],
+        lastField = "",
+        timer,
+        rev = initial.rev,
+        confirmed = initial.content.confirmed;
+      const side = (k) => (k[0] === "I" ? "Izquierda" : "Derecha"),
+        all = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+      function rect(x, y, w, h, c, r = 0, extra = "") {
+        return (
+          '<rect x="' +
+          x +
+          '" y="' +
+          y +
+          '" width="' +
+          w +
+          '" height="' +
+          h +
+          '" rx="' +
+          r +
+          '" fill="' +
+          c +
+          '" ' +
+          extra +
+          "/>"
+        );
+      }
+      function txt(
+        x,
+        y,
+        s,
+        n,
+        c = "#123f38",
+        wt = 500,
+        anchor = "middle",
+        extra = "",
+      ) {
+        return (
+          '<text x="' +
+          x +
+          '" y="' +
+          y +
+          '" font-family="Arial,sans-serif" font-size="' +
+          n +
+          '" font-weight="' +
+          wt +
+          '" fill="' +
+          c +
+          '" text-anchor="' +
+          anchor +
+          '" ' +
+          extra +
+          ">" +
+          esc(s) +
+          "</text>"
+        );
+      }
+      function grad(id, colors, axis = 'x2="0" y2="1"') {
+        return (
+          '<linearGradient id="' +
+          id +
+          '" ' +
+          axis +
+          ">" +
+          colors
+            .map(
+              (c, i) =>
+                '<stop offset="' +
+                i / (colors.length - 1) +
+                '" stop-color="' +
+                c +
+                '"/>',
+            )
+            .join("") +
+          "</linearGradient>"
+        );
+      }
+      const path = (d, fill, attr = "") =>
+        '<path d="' + d + '" fill="' + fill + '" ' + attr + "/>";
+      function plant(x) {
+        return (
+          '<g transform="translate(' +
+          x +
+          ' 257)"><ellipse rx="43" ry="6" fill="#162d2538"/>' +
+          [-13, 1, 11]
+            .map((j, k) => {
+              let z = [119, 165, 138][k];
+              return (
+                rect(j - 2, -z, 5, z - 27, "#756047") +
+                all(13, (i) => {
+                  let a = (i % 2 ? -1 : 1) * (17 + ((i * 13) % 28)),
+                    h = 15 + ((i * 21) % 43);
+                  return path(
+                    "M" +
+                      j +
+                      " " +
+                      (-z + 15) +
+                      " q" +
+                      a * 0.4 +
+                      " -" +
+                      h +
+                      " " +
+                      a +
+                      " -" +
+                      (h - 17) +
+                      " Q" +
+                      (j + a * 0.3) +
+                      " " +
+                      (-z - h + 21) +
+                      " " +
+                      j +
+                      " " +
+                      (-z + 20),
+                    ["#235643", "#496f37", "#326246", "#739044"][i % 4],
+                  );
+                })
+              );
+            })
+            .join("") +
+          path("M-30 -44 L30 -44 Q28 1 12 1 H-12 Q-28 1 -30 -44", "#888c83") +
+          all(
+            13,
+            (i) =>
+              '<ellipse cx="' +
+              (-28 + i * 4.5) +
+              '" cy="' +
+              (-42 + Math.sin(i * 4) * 6) +
+              '" rx="6" ry="10" fill="' +
+              ["#75a240", "#468448", "#416d38"][i % 3] +
+              '"/>',
+          ) +
+          "</g>"
+        );
+      }
+      function chair(x) {
+        return (
+          '<g transform="translate(' +
+          x +
+          ' 201)">' +
+          rect(1, 0, 50, 30, "#a3704d", 4) +
+          rect(0, 30, 52, 7, "#764b30", 3) +
+          rect(-3, 19, 58, 3, "#84583a") +
+          [-2, 50].map((t) => rect(t, 21, 2.5, 38, "#707779")).join("") +
+          rect(-2, 57, 54, 2, "#959b9a") +
+          "</g>"
+        );
+      }
+      let printing = false;
+      function makeWall(s, flat = true) {
+        const G = (t) => "url(#" + s + t + ")",
+          fg = "#f8f8f4";
+        let v =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1780 ' +
+          (flat ? 367 : 265) +
+          '" width="1780" height="' +
+          (flat ? 367 : 265) +
+          '" style="display:block;width:100%;height:auto"><defs>' +
+          grad(s + "wall", [
+            "#bcbdb6",
+            "#fffdf6",
+            "#f5f5f1",
+            "#eeeeeb",
+            "#d6d9d6",
+          ]) +
+          grad(
+            s + "glass",
+            ["#263a3e", "#516668", "#899a99", "#465454"],
+            'x1="0" y1="1" x2="1" y2="0"',
+          ) +
+          grad(
+            s + "green",
+            ["#397465", "#5b9e8b", "#87baa9"],
+            'x2="1" y2=".7"',
+          ) +
+          grad(s + "floor", ["#9caaa9", "#e6eae8"]) +
+          grad(s + "trim", ["#9da5a2", "#fdfdfb", "#e4e8e5"], 'x2="1" y2="0"') +
+          "</defs>";
+        v +=
+          rect(0, 0, 1780, 265, G("wall")) +
+          rect(0, 0, 1780, 7, "#888f8e") +
+          rect(0, 7, 1780, 6, "#fff8df") +
+          rect(0, 14, 1780, 11, "#e0e1dc") +
+          rect(0, 25, 1780, 2, "#b7bcb7") +
+          rect(0, 247, 1780, 9, "#263230") +
+          rect(0, 256, 1780, 9, G("floor")) +
+          all(
+            7,
+            (i) =>
+              '<ellipse cx="' +
+              (80 + 263 * i) +
+              '" cy="20" rx="7" ry="2" fill="#fff"/>',
+          );
+        function windowPanel(x, w, green = false) {
+          return (
+            rect(x - 4, 44, w + 8, 125, "#acb5b2") +
+            rect(x - 2, 45, w + 5, 122, fg) +
+            rect(x + 2, 49, w - 4, 113, G(green ? "green" : "glass")) +
+            rect(x + 4, 51, w - 8, 6, "#ffffff57") +
+            rect(x + 7, 146, w - 14, 4, "#856449") +
+            rect(x + w * 0.5, 116, 30, 22, "#263437", 2) +
+            rect(x + w * 0.5 + 13, 135, 4, 12, "#293637") +
+            rect(x + 16, 131, 26, 31, "#273939", 6) +
+            path(
+              "M" +
+                (x + 3) +
+                " 49 h" +
+                w * 0.76 +
+                " l-" +
+                w * 0.45 +
+                " 112 H" +
+                (x + 3) +
+                "Z",
+              "#ffffff14",
+            ) +
+            rect(x - 5, 165, w + 10, 4, "#fcfdfa")
+          );
+        }
+        if (s === "I") {
+          v +=
+            windowPanel(563, 174) +
+            windowPanel(978, 157) +
+            all(3, (i) => {
+              let x = 233 + i * 78;
+              return (
+                rect(x + 2, 81, 61, 87, "#bbc4be") +
+                rect(x, 79, 60, 87, "#fdfef9") +
+                rect(x + 5, 86, 40, 5, "#498175") +
+                rect(x + 5, 94, 31, 3, "#609a89") +
+                all(12, (j) =>
+                  rect(x + 6, 103 + j * 4, 47 - (j % 4) * 2, 1.3, "#a1afaa"),
+                )
+              );
+            });
+        } else {
+          v +=
+            windowPanel(65, 179) +
+            windowPanel(484, 122, true) +
+            windowPanel(696, 122, true) +
+            windowPanel(1057, 183);
+        }
+        const labels = [];
+        for (let id of ids.filter((k) => k[0] === s)) {
+          let [x, l] = office[id],
+            a = state[id],
+            has = !!a[0].trim(),
+            active = flat && !printing && id === sel,
+            open = id === "I5",
+            color = has ? "#007562" : "#506767",
+            w = open ? 122 : 94;
+          let g =
+            rect(-w / 2 - 3, 42, w + 6, 216, "#a6adab") +
+            rect(-w / 2, 44, w, 213, G("trim")) +
+            rect(-w / 2 + 5, 48, w - 10, 207, fg) +
+            rect(
+              -w / 2 + 9,
+              53,
+              w - 18,
+              open ? 202 : 159,
+              open
+                ? "#d6dede"
+                : G(["D2", "D3"].includes(id) ? "green" : "glass"),
+            );
+          if (open)
+            g +=
+              rect(-51, 58, 102, 89, "#edf3f0") +
+              rect(-45, 73, 91, 17, "#546578") +
+              rect(-52, 180, 104, 7, "#9a7053") +
+              rect(-43, 187, 6, 60, "#667671") +
+              rect(38, 187, 6, 60, "#667671") +
+              rect(-23, 152, 38, 45, "#485857", 6) +
+              rect(-6, 191, 5, 40, "#3d4b4a") +
+              rect(-23, 230, 40, 4, "#3d4b4a");
+          else
+            g +=
+              path("M-37 54 H38 V88 L-37 177 Z", "#ffffff16") +
+              rect(-37, 66, 74, 4, "#ffffff58") +
+              all(6, (i) => rect(-37, 218 + i * 6, 74, 3, "#b2bab8")) +
+              rect(-37, 251, 74, 2, "#bec5c0") +
+              rect(
+                id === "I2" || id === "D1" ? -42 : 26,
+                148,
+                17,
+                4,
+                "#fbfcfc",
+                1.6,
+              ) +
+              rect(id === "I2" || id === "D1" ? -42 : 39, 155, 3, 4, "#616d6b");
+          let badge =
+            rect(-31, 94, 62, 29, has ? "#eef6f0" : "#eef1ef", 1) +
+            txt(
+              0,
+              a[1] ? 106 : 110,
+              has ? a[0] : id,
+              has ? Math.min(7.4, 101 / a[0].length) : 10,
+              "#093e34",
+              700,
+            ) +
+            txt(
+              0,
+              114,
+              has ? a[1] : "",
+              Math.min(5.1, 103 / Math.max(1, a[1].length)),
+              "#174737",
+            ) +
+            rect(-26, 118, 52, 1, "#428473");
+          g +=
+            !flat && s === "D"
+              ? '<g transform="scale(-1 1)">' + badge + "</g>"
+              : badge;
+          if (active)
+            g += rect(
+              -w / 2 - 5,
+              39,
+              w + 10,
+              221,
+              "none",
+              3,
+              'stroke="#00aa8b" stroke-width="5"',
+            );
+          v +=
+            '<g transform="translate(' +
+            x +
+            ' 0)" data-id="' +
+            id +
+            '">' +
+            g +
+            "</g>";
+          if (flat) {
+            let detail = a[0] || "Por asignar",
+              legend = a[1] || (!has && !printing ? "Seleccionar nombre" : "");
+            let fit = (t, n) => Math.min(n, 370 / Math.max(t.length, 1));
+            labels.push(
+              '<g tabindex="0" role="button" aria-label="' +
+                id +
+                " " +
+                esc(detail) +
+                '" data-id="' +
+                id +
+                '">' +
+                path(
+                  "M" + x + " 254 v14 L" + l + " 289 v6",
+                  "none",
+                  'stroke="' +
+                    (active ? "#00a889" : "#77928c") +
+                    '" stroke-width="' +
+                    (active ? 4 : 2) +
+                    '"',
+                ) +
+                rect(
+                  l - 145,
+                  294,
+                  290,
+                  69,
+                  active ? "#e1f5ee" : "#ffffff",
+                  9,
+                  'class="plate" stroke="' +
+                    (active ? "#00816c" : "#d8e3df") +
+                    '" stroke-width="2"',
+                ) +
+                rect(l - 134, 306, 47, 44, color, 7) +
+                txt(l - 110, 335, id, 21, "white", 700) +
+                txt(
+                  l - 76,
+                  322,
+                  detail,
+                  fit(detail, 20),
+                  "#123d35",
+                  650,
+                  "start",
+                  'class="label"',
+                ) +
+                txt(
+                  l - 76,
+                  345,
+                  legend,
+                  Math.min(16, 385 / (legend.length || 1)),
+                  "#506961",
+                  400,
+                  "start",
+                ) +
+                "</g>",
+            );
+          }
+        }
+        v +=
+          s === "I"
+            ? plant(1356)
+            : plant(649) + chair(66) + chair(128) + chair(190);
+        return v + labels.join("") + "</svg>";
+      }
+    </script>
+    <script>
+      let textures = [],
+        paintId = 0,
+        base = structuredClone(state);
+      async function buildTextures() {
+        let p = ++paintId;
+        const out = await Promise.all(
+          ["I", "D"].map(async (s) => {
+            const img = new Image();
+            img.src =
+              "data:image/svg+xml;charset=utf-8," +
+              encodeURIComponent(
+                makeWall(s, false).replace(
+                  'style="display:block;width:100%;height:auto"',
+                  "",
+                ),
+              );
+            await img.decode();
+            let canvas = document.createElement("canvas");
+            canvas.width = 3560;
+            canvas.height = 530;
+            canvas.getContext("2d").drawImage(img, 0, 0, 3560, 530);
+            return canvas;
+          }),
+        );
+        if (p !== paintId) return;
+        textures = out;
+        draw();
+      }
+      function draw() {
+        if (!walk || !textures.length) return;
+        let c = $("scene"),
+          g = c.getContext("2d"),
+          W = c.width,
+          H = c.height,
+          cx = W / 2,
+          cy = 430,
+          depth = Number($("pos").value) - 105,
+          F = 775,
+          A = 133,
+          base = 158,
+          top = 107,
+          end = 1780 - depth;
+        function gradient(y, z, ...cs) {
+          let k = g.createLinearGradient(0, y, 0, z);
+          cs.forEach((co, i) => k.addColorStop(i / (cs.length - 1), co));
+          return k;
+        }
+        function fill(x, y, w, h, col) {
+          g.fillStyle = col;
+          g.fillRect(x, y, w, h);
+        }
+        function line(x, y, x2, y2, col, width) {
+          g.strokeStyle = col;
+          g.lineWidth = width;
+          g.beginPath();
+          g.moveTo(x, y);
+          g.lineTo(x2, y2);
+          g.stroke();
+        }
+        fill(0, 0, W, cy, gradient(0, cy, "#b9bcb8", "#fcfaf1", "#cccfc8"));
+        fill(
+          0,
+          cy,
+          W,
+          H - cy,
+          gradient(cy, H, "#9da5a3", "#ced2cc", "#aab0ae"),
+        );
+        for (let t = -3; t <= 3; t++)
+          line(cx, cy, cx + t * 230, H, "#87918e88", 1.2);
+        for (let z = 1780; z - depth > 125; z -= 65) {
+          const y = cy + (F * base) / (z - depth);
+          line(0, y, W, y, "#82898380", 1.4);
+        }
+        for (let s of [-1, 1]) {
+          line(
+            cx,
+            cy,
+            cx + s * 900,
+            cy - (900 * (top - 12)) / A,
+            "#fff9de",
+            15,
+          );
+          line(cx, cy, cx + s * 900, cy - (900 * (top - 12)) / A, "white", 5);
+        }
+        for (let z = 1670; z > depth + 120; z -= 240) {
+          let k = F / (z - depth);
+          g.fillStyle = "#fffffa";
+          g.beginPath();
+          g.ellipse(cx, cy - k * top, k * 7, k * 2, 0, 0, Math.PI * 2);
+          g.fill();
+        }
+        let k = F / end;
+        g.save();
+        g.translate(cx, cy);
+        g.scale(k, k);
+        fill(-A, -top, 2 * A, 265, "#f0f1ed");
+        fill(-A, 150, 2 * A, 8, "#1c2d2a");
+        fill(-114, -49, 91, 207, "#802321");
+        fill(-109, -43, 81, 197, "#ac302a");
+        fill(-109, 55, 81, 8, "#392525");
+        fill(-97, -65, 60, 12, "#fff8ce");
+        fill(2, 47, 14, 53, "#c3322a");
+        fill(-1, 42, 21, 6, "#393837");
+        fill(-7, 8, 22, 22, "#c7352d");
+        fill(-85, -96, 173, 27, "#d5d8d6");
+        g.font = "bold 11px Arial";
+        g.fillStyle = "#37433f";
+        g.textAlign = "center";
+        g.fillText("Salida de emergencia", 0, -78);
+        g.restore();
+        for (let i = 0; i < 2; i++) {
+          let side = i === 0 ? -1 : 1,
+            img = textures[i];
+          for (let x = Math.floor(k * A); x <= cx; x++) {
+            let dist = (F * A) / (x + 0.5);
+            let pos = (dist + depth) * 2;
+            if (pos < 0 || pos >= 3560) continue;
+            let factor = (x + 0.5) / A,
+              y = cy - top * factor,
+              h = 265 * factor,
+              dx = cx + (side < 0 ? -x - 1 : x);
+            let span = Math.max(1, (2 * F * A) / ((x + 0.5) * (x + 0.5)));
+            g.drawImage(
+              img,
+              Math.max(0, pos - span / 2),
+              0,
+              span,
+              530,
+              dx,
+              y,
+              1.1,
+              h,
+            );
+            if (y + h < H) {
+              g.save();
+              g.globalAlpha = 0.15;
+              g.translate(dx, y + h * 2);
+              g.scale(1, -1);
+              g.drawImage(
+                img,
+                Math.max(0, pos - span / 2),
+                0,
+                span,
+                530,
+                0,
+                0,
+                1.1,
+                h,
+              );
+              g.restore();
+            }
+          }
+        }
+        let html = "",
+          prev = { I: Infinity, D: Infinity };
+        for (let id of ids) {
+          let z = office[id][0] - depth;
+          if (z < 130) continue;
+          let rel = (F * A) / z;
+          let px = $("scene").clientWidth / W;
+          if (rel > cx - 28 || rel * px < 26 || (prev[id[0]] - rel) * px < 47)
+            continue;
+          prev[id[0]] = rel;
+          let dx = cx + (id[0] === "I" ? -1 : 1) * rel,
+            dy = cy - (36 * F) / z;
+          html +=
+            '<button data-id="' +
+            id +
+            '" class="' +
+            (id === sel ? "active" : "") +
+            '" style="left:' +
+            (dx / W) * 100 +
+            "%;top:" +
+            (dy / H) * 100 +
+            '%" title="' +
+            esc(state[id][0] || id) +
+            '">' +
+            id +
+            "</button>";
+        }
+        $("hot").innerHTML = html;
+      }
+      function status(t, bad = false) {
+        $("persist").textContent = t;
+        $("persist").classList.toggle("err", bad);
+      }
+      function paint() {
+        for (const s of ["I", "D"]) $(s).innerHTML = makeWall(s);
+        $("strip").innerHTML = ids
+          .map(
+            (k) =>
+              '<button data-id="' +
+              k +
+              '" class="' +
+              (sel === k ? "active" : "") +
+              '">' +
+              k +
+              (state[k][0] ? " · ✓" : "") +
+              "</button>",
+          )
+          .join("");
+        let count = ids.filter((k) => state[k][0].trim()).length;
+        $("progress").textContent = count + " de 10";
+        $("where").textContent = sel + " · " + side(sel);
+        let [x, l, f, px, py, d] = office[sel];
+        $("desc").textContent = d;
+        $("pic").src = photos[f];
+        $("pic").alt = sel + " · " + d;
+        $("pin").textContent = sel;
+        $("pin").style.left = px + "%";
+        $("pin").style.top = py + "%";
+        $("pic").style.objectPosition = px + "% " + py + "%";
+        let [n, sub] = state[sel];
+        $("sub").hidden = sel !== "D5";
+        document.querySelector("label[for=sub]").hidden = sel !== "D5";
+        $("second").hidden = sel !== "D5";
+        $("first").textContent = n || "Nombre de la oficina";
+        $("second").textContent = sub || " ";
+        $("choice").innerHTML =
+          '<option value="-1">Escribir otro nombre</option>' +
+          options
+            .map(([v], j) =>
+              j === 0 && sel !== "D5"
+                ? ""
+                : '<option value="' +
+                  j +
+                  '">' +
+                  esc(v) +
+                  (ids.some((k) => k !== sel && state[k][0] === v)
+                    ? " · en " + ids.find((k) => k !== sel && state[k][0] === v)
+                    : "") +
+                  "</option>",
+            )
+            .join("") +
+          '<option value="-2">Dejar sin asignar</option>';
+        $("choice").value = options.findIndex((a) => a[0] === n);
+        const dupe = ids.find(
+          (k) =>
+            k !== sel &&
+            n &&
+            state[k][0].trim().toLowerCase() === n.trim().toLowerCase(),
+        );
+        $("note").textContent = dupe
+          ? "Este nombre también está en " + dupe + "."
+          : sel === "I5" && n === options.at(-1)[0]
+            ? "Nombre provisional. Confirma cómo debe identificarse esta oficina."
+            : "Los cambios se comparten automáticamente.";
+        $("note").className = "small" + (dupe ? " error" : "");
+        $("advance").textContent =
+          count === 10 ? "Siguiente puerta" : "Siguiente pendiente";
+        $("undo").disabled = !historyStack.length;
+        $("printlist").innerHTML =
+          "<h2>Listado de letreros · " +
+          (confirmed ? "Confirmado" : "En revisión") +
+          "</h2><table><tr><th>Puerta</th><th>Lado desde recepción</th><th>Nombre</th><th>Segunda línea</th><th>Comentarios</th></tr>" +
+          ids
+            .map(
+              (k) =>
+                "<tr><td>" +
+                k +
+                "</td><td>" +
+                side(k) +
+                "</td><td>" +
+                esc(state[k][0] || "Por asignar") +
+                "</td><td>" +
+                esc(state[k][1]) +
+                "</td><td>" +
+                esc(state[k][2]) +
+                "</td></tr>",
+            )
+            .join("") +
+          '</table><p style="margin-top:20px">Distribución referencial. Confirmar los textos antes de imprimir los esmerilados.</p>';
+        showChanges();
+        if (walk) buildTextures();
+      }
+      function selectDoor(id, center = true, scroll = false) {
+        lastField = "";
+        sel = id;
+        readFields();
+        $("name").value = state[id][0];
+        $("sub").value = state[id][1];
+        if (walk && center) $("pos").value = Math.max(0, office[id][0] - 133);
+        paint();
+        if (scroll && innerWidth < 850)
+          $("editor").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function change(pair, field) {
+        if (lastField !== field || !field)
+          historyStack.push([sel, [...state[sel]]]);
+        lastField = field;
+        state[sel] = [
+          pair[0],
+          sel === "D5" ? pair[1] : "",
+          pair[2] ?? state[sel][2],
+        ];
+        paint();
+        queueSave();
+      }
+      const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      const dirty = () => ids.filter((k) => !same(state[k], base[k]));
+      const conflicts = new Set();
+      let busy = false,
+        checking = false,
+        expired = false;
+      function showChanges() {
+        const pending = dirty().length;
+        $("final").textContent = confirmed
+          ? "Reabrir para editar"
+          : "Confirmar las 10 oficinas";
+        $("final").disabled =
+          !!pending ||
+          busy ||
+          expired ||
+          (!confirmed &&
+            (!ids.every((k) => state[k][0].trim()) || !state.D5[1].trim()));
+        $("undo").disabled = confirmed || !historyStack.length || expired;
+        for (const id of ["choice", "name", "sub", "comment"])
+          $(id).disabled = confirmed || expired;
+        $("alert").hidden = !conflicts.size;
+        if (conflicts.size) {
+          const key = [...conflicts][0];
+          $("alertText").textContent =
+            key +
+            " cambió en otra sesión. En línea · " +
+            (base[key].filter(Boolean).join(" / ") || "Sin nombre") +
+            " · Tu versión · " +
+            (state[key].filter(Boolean).join(" / ") || "Sin nombre");
+        }
+        $("summary").textContent = confirmed
+          ? "Listado confirmado"
+          : ids.filter((k) => !state[k][0].trim()).length
+            ? "Faltan " +
+              ids.filter((k) => !state[k][0].trim()).length +
+              " nombres"
+            : "Revisa los textos antes de confirmar.";
+        $("exit").disabled = !!pending || busy;
+      }
+      function queueSave() {
+        clearTimeout(timer);
+        showChanges();
+        status("Guardando…");
+        timer = setTimeout(() => sync("edit"), 480);
+      }
+      function readFields() {
+        for (const [i, k] of ["name", "sub", "comment"].entries())
+          if ($(k).value !== state[sel][i]) $(k).value = state[sel][i];
+      }
+      function merge(doc, sent = {}) {
+        if (doc.rev < rev) return;
+        for (const k of ids) {
+          const remote = doc.content.doors[k];
+          if (same(remote, base[k])) continue;
+          if (same(remote, sent[k])) {
+            base[k] = remote;
+            continue;
+          }
+          historyStack = historyStack.filter(([id]) => id !== k);
+          if (same(state[k], base[k]) || same(state[k], remote)) {
+            state[k] = [...remote];
+            conflicts.delete(k);
+          } else conflicts.add(k);
+          base[k] = remote;
+        }
+        rev = doc.rev;
+        confirmed = doc.content.confirmed;
+        if (confirmed && dirty().length)
+          for (const k of dirty()) conflicts.add(k);
+        readFields();
+        paint();
+      }
+      async function sync(action = "read") {
+        if (busy || expired || conflicts.size) return;
+        const writes = action !== "read";
+        if (!writes && checking) return;
+        const edits = Object.fromEntries(
+          dirty().map((k) => [k, [...state[k]]]),
+        );
+        if (action === "edit" && !Object.keys(edits).length) {
+          status("Cambios guardados");
+          return;
+        }
+        if (writes) busy = true;
+        else checking = true;
+        let retry = false;
+        try {
+          const r = await fetch(
+            "?estado=1",
+            writes
+              ? {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ action, rev, doors: edits }),
+                  keepalive: true,
+                }
+              : { cache: "no-store" },
+          );
+          if (r.status === 401) {
+            expired = true;
+            status(
+              "Sesión vencida. Descarga el CSV antes de volver a entrar.",
+              true,
+            );
+            $("exit").disabled = false;
+            return;
+          }
+          if (!r.ok && r.status !== 409) throw Error();
+          const doc = await r.json();
+          if (!writes && busy) return;
+          if (doc.rev > rev) merge(doc, action === "edit" && r.ok ? edits : {});
+          retry = !!dirty().length && !conflicts.size && !confirmed;
+          status(
+            conflicts.size
+              ? "Revisa el cambio simultáneo"
+              : retry
+                ? "Guardando…"
+                : confirmed
+                  ? "Listado confirmado"
+                  : "Cambios guardados",
+            !!conflicts.size,
+          );
+        } catch {
+          status("Sin conexión. Reintentando…", true);
+          retry = !!dirty().length;
+        } finally {
+          if (writes) busy = false;
+          else checking = false;
+          showChanges();
+          if (retry && !expired && !conflicts.size) {
+            clearTimeout(timer);
+            timer = setTimeout(() => sync("edit"), 1400);
+          }
+        }
+      }
+      function resolve(useMine) {
+        const k = [...conflicts][0];
+        if (!k) return;
+        if (!useMine) state[k] = [...base[k]];
+        else if (confirmed) {
+          alert(
+            "El listado fue confirmado en otra sesión. Descarga tu CSV antes de recuperar la versión confirmada.",
+          );
+          return;
+        }
+        conflicts.delete(k);
+        readFields();
+        paint();
+        if (!conflicts.size) {
+          if (dirty().length) queueSave();
+          else status("Cambios guardados");
+        }
+      }
+      $("mine").onclick = () => resolve(true);
+      $("theirs").onclick = () => resolve(false);
+      $("final").onclick = () => {
+        if (
+          confirm(
+            confirmed
+              ? "¿Reabrir el listado para todas las personas?"
+              : "¿Confirmar los nombres y comentarios de las diez oficinas?",
+          )
+        )
+          sync(confirmed ? "reopen" : "confirm");
+      };
+      $("exit").onclick = async () => {
+        if (dirty().length) return;
+        const r = await fetch("?estado=1", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "logout" }),
+        });
+        if (r.ok || r.status === 401) location.replace(location.pathname);
+        else status("No se pudo cerrar la sesión.", true);
+      };
+      setInterval(() => {
+        if (!document.hidden && !dirty().length) sync();
+      }, 5000);
+      window.addEventListener("visibilitychange", () => {
+        if (!document.hidden) sync();
+        else if (dirty().length) sync("edit");
+      });
+      window.addEventListener("beforeunload", (e) => {
+        if (dirty().length) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) location.reload();
+      });
+      function download(content, type, file) {
+        let link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([content], { type }));
+        link.download = file;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      }
+      $("export").onclick = () => {
+        let csv = [
+          [
+            "Puerta",
+            "Lado desde recepción",
+            "Nombre",
+            "Segunda línea",
+            "Comentarios",
+            "Ubicación",
+          ],
+          ...ids.map((k) => [k, side(k), ...state[k], office[k][5]]),
+        ];
+        download(
+          "\ufeff" +
+            csv
+              .map((r) =>
+                r
+                  .map(
+                    (c) =>
+                      '"' +
+                      (/^[=+@-]/.test(c) ? "'" : "") +
+                      c.replaceAll('"', '""') +
+                      '"',
+                  )
+                  .join(";"),
+              )
+              .join("\r\n"),
+          "text/csv;charset=utf-8",
+          "Oficinas - Base Maracaibo.csv",
+        );
+      };
+      function printMode(on) {
+        printing = on;
+        for (const s of ["I", "D"]) $(s).innerHTML = makeWall(s);
+      }
+      window.addEventListener("beforeprint", () => printMode(true));
+      window.addEventListener("afterprint", () => printMode(false));
+      $("print").onclick = () => window.print();
+      $("choice").onchange = () => {
+        let index = +$("choice").value;
+        if (index === -1) {
+          $("name").focus();
+          $("name").select();
+          return;
+        }
+        let pair = index === -2 ? ["", ""] : [...options[index]];
+        if (sel !== "D5") pair[1] = "";
+        $("name").value = pair[0];
+        $("sub").value = pair[1];
+        change(pair, "");
+      };
+      $("comment").oninput = () =>
+        change([state[sel][0], state[sel][1], $("comment").value], "comment");
+      $("comment").onblur = () => (lastField = "");
+      for (let k of ["name", "sub"]) {
+        $(k).oninput = () => {
+          let n = $("name").value,
+            s = $("sub").value;
+          change([n, s], k);
+        };
+        $(k).onblur = () => (lastField = "");
+      }
+      $("undo").onclick = () => {
+        let h = historyStack.pop();
+        if (h) {
+          state[h[0]] = h[1];
+          selectDoor(h[0]);
+          queueSave();
+        }
+      };
+      $("advance").onclick = () => {
+        let j = ids.indexOf(sel),
+          next =
+            [...ids.slice(j + 1), ...ids.slice(0, j)].find(
+              (k) => !state[k][0].trim(),
+            ) || ids[(j + 1) % 10];
+        selectDoor(next);
+        if (!walk && innerWidth < 600)
+          $("frentes").scrollLeft = Math.max(
+            0,
+            (office[next][1] * 680) / 1780 - innerWidth / 2,
+          );
+      };
+      document.addEventListener("click", (e) => {
+        let el = e.target.closest("[data-id]");
+        if (el) selectDoor(el.dataset.id, !el.closest("#hot"), true);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "g" && ["Enter", " "].includes(e.key)) {
+          e.preventDefault();
+          selectDoor(e.target.dataset.id);
+        }
+      });
+      function mode(b) {
+        walk = b;
+        document.querySelector(".endpoint").style.display = b ? "none" : "flex";
+        $("frentes").hidden = b;
+        $("recorrido").hidden = !b;
+        $("tab0").classList.toggle("active", !b);
+        $("tab1").classList.toggle("active", b);
+        if (b) {
+          $("pos").value = Math.max(0, office[sel][0] - 133);
+          buildTextures();
+        }
+      }
+      $("tab0").onclick = () => mode(false);
+      $("tab1").onclick = () => mode(true);
+      $("pos").oninput = draw;
+      $("back").onclick = () => {
+        $("pos").value = +$("pos").value - 155;
+        draw();
+      };
+      $("next").onclick = () => {
+        $("pos").value = +$("pos").value + 155;
+        draw();
+      };
+      window.addEventListener("resize", () => {
+        draw();
+        pin();
+      });
+      function pin() {
+        const o = office[sel];
+        $("pin").style.top = o[4] + "%";
+        $("pin").style.left = o[3] + "%";
+      }
+      $("pic").onload = pin;
+      $("enlarge").onclick = () => {
+        let o = office[sel];
+        $("full").src = photos[o[2]];
+        $("bigpin").textContent = sel;
+        $("bigpin").style.left = o[3] + "%";
+        $("bigpin").style.top = o[4] + "%";
+        $("bigtitle").textContent = sel + " · " + side(sel);
+        $("bigdesc").textContent = o[5];
+        $("zoom").showModal();
+      };
+      $("close").onclick = () => $("zoom").close();
+      selectDoor("I1");
+      status(confirmed ? "Listado confirmado" : "Cambios guardados");
+    </script>
+  </body>
+</html>
