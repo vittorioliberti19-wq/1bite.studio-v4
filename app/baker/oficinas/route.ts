@@ -29,7 +29,7 @@ function config(): { password: string; token: string; apikey: string } {
 const headers = {
   "Cache-Control": "private, no-store, max-age=0",
   "X-Robots-Tag": "noindex, nofollow, noarchive",
-  "Referrer-Policy": "no-referrer",
+  "Referrer-Policy": "same-origin",
   "Content-Security-Policy":
     "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   Vary: "Cookie",
@@ -136,6 +136,7 @@ export async function POST(r: NextRequest) {
     const origin = r.headers.get("origin");
     if (
       !origin ||
+      origin === "null" ||
       new URL(origin).host !== r.headers.get("host") ||
       (process.env.VERCEL_ENV === "production" &&
         origin !== "https://1bite.studio")
